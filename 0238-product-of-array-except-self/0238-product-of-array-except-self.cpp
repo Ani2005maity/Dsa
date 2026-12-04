@@ -2,15 +2,15 @@ class Solution {
 public:
     vector<int> productExceptSelf(vector<int>& nums) {
         int n = nums.size();
-        vector<int> ans(n, 1);
+        vector<int> temp(n, 1);
         for(int i = 1; i < n; i++){
-            ans[i] = ans[i - 1] * nums[i - 1];
+            temp[i] = nums[i - 1] * temp[i - 1];
         }
-        int sufix = 1;
-        for(int i = n - 2; i >= 0; i--){
-            sufix *= nums[i + 1];
-            ans[i] *= sufix;
+        int suffix = 1;
+        for(int i = n - 1; i >= 0; i--){
+            temp[i] = temp[i] * suffix;
+            suffix *= nums[i];
         }
-        return ans;
+        return temp;
     }
 };
